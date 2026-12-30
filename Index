@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ระบบบริหารจัดการนักเรียนทุน ม.ท.ศ.</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#24211e);--ink:light-dark(#141210,#f3efe9);--soft:light-dark(#5d5750,#b5ada3);--line:light-dark(#d3cec6,#433e38);--red:light-dark(#b8301a,#ff8a70);--redbg:light-dark(#fbe6e1,#4a221a);--on:light-dark(#fff,#1b0d09)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Anuphan,"Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,4vw,34px);line-height:1.25}h2{font-size:21px;line-height:1.35}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:6px 16px;border:1px solid var(--ink);border-radius:4px;background:none;cursor:pointer;font-weight:600}
+button.p{background:var(--red);border-color:var(--red);color:var(--on)}button.q{border-color:var(--line);font-weight:500}
+button.t{border:0;padding:6px 0;text-decoration:underline;text-underline-offset:4px;text-align:left}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--soft);border-radius:4px;background:var(--panel)}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--red);flex:none}
+label{display:block;font-size:14px;font-weight:500}label.c{display:flex;gap:10px;align-items:center;font-size:16px;min-height:44px;font-weight:400}
+main,header>div{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+main{padding-block:24px 60px;display:grid;gap:20px}
+section{background:var(--panel);padding:clamp(16px,2.4vw,28px);border-radius:4px}
+section>*+*{margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:end}
+.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
+.s{color:var(--soft);font-size:14px}.w{color:var(--red);font-weight:600}
+.tag{display:inline-block;padding:1px 9px;border-radius:4px;border:1px solid var(--line);font-size:14px;white-space:nowrap}.tag.w{background:var(--redbg);border-color:transparent}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:14px;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:middle}.n{text-align:right;font-variant-numeric:tabular-nums}
+.fig{display:flex;flex-wrap:wrap;gap:12px 40px}.fig b{display:block;font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em;text-align:left}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--soft);font-size:14px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#141210;color:#f7f3ed;padding-top:18px}
+header .s{color:#c9c1b6}
+header button{border-color:#6b635a;font-weight:500}header button[aria-pressed=true]{background:#f7f3ed;color:#141210}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:14px}nav button{border:0;border-radius:4px 4px 0 0;flex:none}
+nav button[aria-current=page]{background:var(--bg);color:var(--ink);font-weight:700}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#141210;color:#fff;padding:8px 18px;border-radius:4px;display:flex;gap:16px;align-items:center;max-width:calc(100vw - 32px);border:1px solid #6b635a;z-index:9}#toast[hidden]{display:none}#toast button{border:0;text-decoration:underline;padding:6px;flex:none}
+.env{background:#fdfbf6;color:#141210;width:100%;border:1px solid #b9b1a5;position:relative;container-type:inline-size;font-family:Sarabun,Anuphan,sans-serif}
+.env div{position:absolute;white-space:pre-line;font-size:2.7cqw;line-height:1.5}.env .to{left:42%;top:46%;font-size:3.4cqw;right:3%}.env .bc,.env .qr{line-height:0}.env svg{width:100%;height:auto;display:block}.env .fr{left:4%;top:7%;width:56%}.env .no{right:4%;top:7%;border:1px solid #141210;padding:1.4cqw 2cqw;text-align:center;font-size:2.2cqw}
+.login{max-width:460px;width:100%;margin:4vh auto}.login form{display:grid;gap:14px}
+body[aria-busy] button{opacity:.6}
+</style>
+<header><div>
+<div class="row sp"><div><h1>ระบบนักเรียนทุน ม.ท.ศ.</h1><p class="s">ผลการเรียน ค่าใช้จ่าย และการนำส่งเอกสาร</p></div>
+<div class="row" id="who"></div></div>
+<nav id="nav" aria-label="เมนู"></nav></div></header>
+<main id="m"></main><div id="toast" role="status" hidden><span></span><button data-a="undo">เลิกทำ</button></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js" integrity="sha384-Kk5SjBOKprEnGfyBWfD2zROFd1Cu8kwOXxG2GIhYPcoDL2rBJS9P8Ud1ZMy4412a" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script>
+<script>
+{
+// กุญแจนี้เป็นกุญแจสาธารณะ ใส่ในหน้าเว็บได้ สิทธิ์จริงคุมด้วยกฎในฐานข้อมูล
+const URL_='https://utoejimqyvmddcanyzdr.supabase.co',PUB='sb_publishable_KpIVLfwK8HpVUAnQCh8hlQ_U9HNio8m',DOMAIN='@mts-scholars.local';
+const $=i=>document.getElementById(i);
+let sb;
+try{sb=supabase.createClient(URL_,PUB,{auth:{storage:sessionStorage,persistSession:true}})}catch{}
+const ROLE={agency:'หน่วยงาน',teacher:'ครูผู้ดูแล',student:'นักเรียนทุน'};
+const CATS=['ค่าเทอม','หนังสือและอุปกรณ์','ค่าเดินทาง','ค่าอาหาร','ค่าที่พัก','เครื่องแบบ','อื่น ๆ'];
+const LV=['ม.4','ม.5','ม.6','ปวช.1','ปวช.2','ปวช.3','ปวส.1','ปวส.2','ปี 1','ปี 2','ปี 3','ปี 4','ปี 5','ปี 6'];
+const ST=['กำลังศึกษา','พักทุน','สำเร็จการศึกษา','พ้นสภาพ'];
+const SN={pending:'รอตรวจ',accepted:'รับแล้ว',returned:'ส่งกลับแก้ไข'},EN={draft:'เตรียมส่ง',sent:'ส่งแล้ว',received:'หน่วยงานรับแล้ว'};
+const SZ={DL:[220,110,'DL 110 × 220 มม.'],C5:[229,162,'C5 162 × 229 มม.'],C4:[324,229,'C4 229 × 324 มม. (ใส่ A4 ไม่พับ)']};
+let me=null,setup=false,X={},U={tab:'login',open:null,q:'',size:'DL',rec:'',docs:[],edit:null},D={},undo=null,tm,busy=false,turn=0;
+
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const br=x=>esc(x).replace(/\n/g,'<br>');
+const f=n=>Number(n).toLocaleString('th-TH',{maximumFractionDigits:2});
+const d=(x,t)=>{if(!x)return'–';const[a,b,c]=x.split('-'),v=x.includes('T')?new Date(x):new Date(a,b-1,c);return v.toLocaleString('th-TH',{day:'numeric',month:'short',year:'numeric',...(t?{hour:'2-digit',minute:'2-digit'}:{})})};
+const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const tk=t=>{const[a,b]=t.split('/');return b*10+ +a};
+const terms=()=>{const[a,b]=X.set.term.split('/').map(Number),r=[];for(let y=b-3;y<=b;y++)for(const t of[1,2,3])if(y<b||t<=a)r.push(t+'/'+y);return r.reverse()};
+const tag=x=>`<span class="tag ${x==='accepted'?'':'w'}">${SN[x]}</span>`;
+const opt=(a,v)=>a.map(x=>Array.isArray(x)?`<option value="${esc(x[0])}" ${x[0]===v?'selected':''}>${esc(x[1])}</option>`:`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
+const inp=(i,l,t='text',v='',x='')=>`<label for="${i}">${l}<input id="${i}" type="${t}" value="${esc(D[i]??v)}" ${x}></label>`;
+const sel=(i,l,a,v)=>`<label for="${i}">${l}<select id="${i}">${opt(a,D[i]??v)}</select></label>`;
+const pwd=(i,l,q)=>`<div><label for="${i}">${l}<input id="${i}" data-pw autocomplete="off" minlength="8" ${q?'required':''}></label><button type="button" class="t" data-a="gen" data-i="${i}">สุ่มรหัสผ่าน</button></div>`;
+const usr=(i,v='')=>inp(i,'ชื่อผู้ใช้','text',v,'required minlength="4" maxlength="30" autocomplete="off" autocapitalize="none"');
+const tb=(h,rows,none)=>rows.length?`<table class="stack"><thead><tr>${h.map(x=>`<th class="${x[0]==='>'?'n':''}">${x.replace('>','')}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${h[i].replace('>','')}" class="${h[i][0]==='>'?'n':''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`:`<p class="s">${none}</p>`;
+
+const ERR=[[/fetch|network/i,'เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง'],[/Invalid login/i,'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง'],[/banned/i,'บัญชีนี้ถูกระงับ ติดต่อหน่วยงาน'],[/rate limit/i,'ลองหลายครั้งเกินไป รอสักครู่แล้วลองใหม่'],[/grades_one_per_term/,'ส่งผลการเรียนภาคเรียนนี้แล้ว'],[/different from the old/i,'รหัสใหม่ต้องไม่ซ้ำกับรหัสเดิม'],[/mime|size/i,'ไฟล์ต้องเป็นรูปหรือ PDF ขนาดไม่เกิน 5 MB'],[/JWT|row-level|permission/i,'ไม่มีสิทธิ์ทำรายการนี้ หรือหมดเวลาเข้าสู่ระบบ']];
+const say=e=>{const m=e?.message||'';return ERR.find(x=>x[0].test(m))?.[1]||(/[ก-๙]/.test(m)?m:'ทำรายการไม่สำเร็จ ลองอีกครั้ง')};
+const ok=r=>{if(r.error)throw r.error;return r.data};
+const need=r=>{const v=ok(r);if(!v?.length)throw Error('ไม่มีรายการที่เปลี่ยนได้ หรือไม่มีสิทธิ์');return v};
+const call=async b=>{const v=ok(await sb.functions.invoke('accounts',{body:b}));if(v?.error)throw Error(v.error);return v};
+const toast=(x,u)=>{undo=u||null;$('toast').hidden=false;$('toast').firstElementChild.textContent=x;$('toast').lastElementChild.hidden=!u;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,8000)};
+
+const G={
+base:async()=>{const[a,b,c]=await Promise.all([sb.from('settings').select('*').single(),sb.from('doc_types').select('*').order('sort').order('name'),sb.from('recipients').select('*').order('created_at')]);X.set=ok(a);X.types=ok(b);X.rec=ok(c)},
+queue:async()=>{if(me.role==='student')return X.queue=[];const A=me.role==='agency',S=A?'students!inner(name,teacher_id)':'students(name)',own=q=>A?q.is('students.teacher_id',null):q;
+ const[g,m,c]=await Promise.all([own(sb.from('grades').select('*,'+S).eq('status','pending')),own(sb.from('money').select('*,'+S).eq('status','pending')),A?sb.from('documents').select('*,students(name),doc_types(name)').eq('status','pending'):{data:[]}]);
+ X.queue=[...ok(c).map(x=>({k:'doc',i:x.id,n:x.students.name,t:'เอกสาร',x:`${x.doc_types.name} ภาคเรียน ${x.term}`})),...ok(g).map(x=>({k:'grade',i:x.id,n:x.students.name,t:'ผลการเรียน',x:`ภาคเรียน ${x.term} เกรดเฉลี่ย ${(+x.gpa).toFixed(2)}`})),...ok(m).map(x=>({k:'money',i:x.id,n:x.students.name,t:'ค่าใช้จ่าย',x:`${d(x.date)} ${x.description} ${f(x.amount)} บาท`,p:x.receipt_path,m:1}))]},
+sums:async()=>{X.sums=ok(await sb.from('student_summary').select('*').order('name'))},
+one:async i=>{const[s,g,m,l,c]=await Promise.all([sb.from('student_summary').select('*').eq('id',i).single(),sb.from('grades').select('*').eq('student_id',i),sb.from('money').select('*').eq('student_id',i).order('date',{ascending:false}),sb.from('logs').select('*').eq('student_id',i).order('date',{ascending:false}),sb.from('documents').select('*').eq('student_id',i).eq('term',X.set.term)]);
+ X.s=ok(s);X.gr=ok(g).sort((a,b)=>tk(b.term)-tk(a.term));X.mo=ok(m);X.lo=ok(l);X.doc=Object.fromEntries(ok(c).map(x=>[x.doc_type_id,x.status]))},
+env:async()=>{X.env=ok(await sb.from('envelopes').select('*').order('created_at',{ascending:false}).limit(200))},
+users:async()=>{X.users=me.role==='agency'?ok(await sb.from('profiles').select('*').order('role').order('name')):[]},
+audit:async()=>{X.audit=ok(await sb.from('audit').select('id,at,actor,action,tbl,row_id').order('id',{ascending:false}).limit(50))}
+};
+const LOAD={home:()=>[G.sums(),G.users()],one:()=>[G.one(U.open),G.users()],check:()=>[],mail:()=>[G.env()],users:()=>[G.users()],conf:()=>[G.users(),G.audit()],mine:()=>[G.one(me.student_id)],send:()=>[G.one(me.student_id),G.env()],pass:()=>[]};
+const TABS={agency:[['home','นักเรียน'],['mail','รับซอง'],['check','รอตรวจ'],['users','บัญชีผู้ใช้'],['conf','ตั้งค่า'],['pass','รหัสผ่านของฉัน']],teacher:[['home','นักเรียน'],['check','รอตรวจ'],['mail','ติดตามซอง'],['pass','รหัสผ่านของฉัน']],student:[['mine','ข้อมูลของฉัน'],['send','ส่งเอกสาร'],['pass','รหัสผ่านของฉัน']]};
+const go=async(tab,quiet)=>{const n=++turn;U.tab=tab;if(!quiet)$('m').innerHTML='<section><p role="status">กำลังโหลดข้อมูล</p></section>';
+ try{await G.base();await Promise.all([G.queue(),...LOAD[tab]()]);if(n===turn)draw()}
+ catch(e){if(n===turn){if(quiet)toast(say(e));else $('m').innerHTML=`<section><h2>โหลดข้อมูลไม่สำเร็จ</h2><p>${esc(say(e))}</p><button data-a="tab" data-v="${tab==='one'?'home':tab}">ลองใหม่</button></section>`}}};
+// ทำรายการหนึ่งครั้งต่อหนึ่งคลิก ถ้าไม่สำเร็จ ข้อมูลที่กรอกยังอยู่
+const act=async(msg,fn,back,tab)=>{if(busy)return;busy=true;document.body.setAttribute('aria-busy','true');try{const r=await fn();D={};await go(tab||U.tab,true);toast(typeof msg==='function'?msg(r):msg,back)}catch(e){toast(say(e))}finally{busy=false;document.body.removeAttribute('aria-busy')}};
+
+const bal=s=>s.received-s.spent;
+const low=s=>s.gpas?.length>1&&s.gpas[0]<s.gpas[1]-.3;
+const nt=()=>X.types.filter(t=>t.active);
+const rc=p=>p?`<button class="t" data-a="rc" data-p="${esc(p)}">ดูใบเสร็จ</button>`:'<span class="w">ไม่มีใบเสร็จ</span>';
+const redo=(k,i,s)=>s==='returned'&&me.role==='student'?` <button class="t" data-a="del" data-k="${k}" data-i="${i}">ลบแล้วส่งใหม่</button>`:'';
+const money=()=>tb(['วันที่','รายการ','หมวด','>จำนวนเงิน','ใบเสร็จ','สถานะ'],X.mo.map(m=>[d(m.date),esc(m.description),esc(m.category),(m.is_income?'+':'−')+f(m.amount),m.is_income?'–':rc(m.receipt_path),m.is_income?(me.role==='agency'?`<button class="t" data-a="del" data-k="money" data-i="${m.id}">ลบ</button>`:'เงินทุน'):tag(m.status)+redo('money',m.id,m.status)]),'ยังไม่มีรายการเงิน');
+const grades=()=>tb(['ภาคเรียน','>เกรดเฉลี่ย','สถานะ'],X.gr.map(g=>[esc(g.term),(+g.gpa).toFixed(2),tag(g.status)+redo('grades',g.id,g.status)]),'ยังไม่มีผลการเรียน');
+const logs=()=>tb(['วันที่','ประเภท','รายละเอียด',''],X.lo.map(l=>[d(l.date),esc(l.kind)+(l.private?' (เฉพาะครู)':''),esc(l.detail),l.author===me.id?`<button class="t" data-a="del" data-k="logs" data-i="${l.id}">ลบ</button>`:'']),'ยังไม่มีบันทึก');
+const figs=s=>`<div class="fig"><div><b>${f(bal(s))}</b>บาทคงเหลือ</div><div><b>${f(s.received)}</b>บาทที่ได้รับ</div><div><b>${f(s.spent)}</b>บาทที่ตรวจรับแล้ว</div><div><b>${f(s.waiting)}</b>บาทรอตรวจ</div><div><b>${s.gpas?.length?(+s.gpas[0]).toFixed(2):'–'}</b>เกรดเฉลี่ยล่าสุด</div></div>`;
+const cats=()=>{const r=CATS.map(c=>[c,X.mo.filter(m=>!m.is_income&&m.status==='accepted'&&m.category===c).reduce((a,m)=>a+ +m.amount,0)]).filter(x=>x[1]),x=Math.max(...r.map(a=>a[1]),1);return r.map(([c,v])=>`<div style="margin-top:8px"><div class="row sp"><span>${c}</span><span class="n">${f(v)} บาท</span></div><div style="height:12px;background:var(--red);width:${v/x*100}%"></div></div>`).join('')||'<p class="s">ยังไม่มีค่าใช้จ่ายที่ตรวจรับแล้ว</p>'};
+const list=()=>{const q=U.q.trim();return tb(['นักเรียน','ชั้น','ครูผู้ดูแล','>เกรดล่าสุด','>เงินคงเหลือ','เอกสาร','ต้องดูแล'],X.sums.filter(s=>[s.name,s.code,s.level,s.school,'รุ่น '+s.gen,s.teacher_name].join(' ').includes(q)).map(s=>[`<button class="t" data-a="open" data-i="${s.id}"><b>${esc(s.name)}</b></button>`,`${esc(s.level)} <span class="s">รุ่น ${esc(s.gen)}</span>`,s.teacher_name?esc(s.teacher_name):'<span class="w">ยังไม่กำหนด</span>',s.gpas?.length?(+s.gpas[0]).toFixed(2):'–',f(bal(s)),`${s.docs_ok}/${nt().length}`,[s.status!==ST[0]&&s.status,low(s)&&'เกรดลดลง',s.received>0&&bal(s)-s.waiting<s.received*.2&&'เงินใกล้หมด',s.no_receipt>0&&'ขาดใบเสร็จ'].filter(Boolean).map(x=>`<span class="tag w">${x}</span>`).join(' ')||'<span class="s">ปกติ</span>']),X.sums.length?'ไม่พบนักเรียนที่ค้นหา':me.role==='agency'?'ยังไม่มีนักเรียน เพิ่มคนแรกได้ด้านล่าง':'หน่วยงานยังไม่ได้มอบหมายนักเรียนให้คุณดูแล')};
+const teach=v=>[['','ยังไม่กำหนด'],...X.users.filter(u=>u.role==='teacher'&&(u.active||u.id===v)).map(u=>[u.id,u.name])];
+const est=e=>`<span class="tag ${e.status==='received'?'':'w'}">${EN[e.status]}</span><br><span class="s">${d(e.received_at||e.sent_at||e.created_at)}</span>`;
+
+const bar=c=>{try{const v=document.createElementNS('http://www.w3.org/2000/svg','svg');JsBarcode(v,c,{format:'CODE128',width:2,height:70,fontSize:24,margin:0,background:'#fff'});const w=parseFloat(v.getAttribute('width')),h=parseFloat(v.getAttribute('height'));v.setAttribute('viewBox',`0 0 ${w} ${h}`);for(const a of['width','height','style'])v.removeAttribute(a);return v.outerHTML}catch{return ''}};
+const qr=c=>{try{const q=qrcode(0,'M');q.addData(c);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch{return ''}};
+const face=e=>{const[w]=SZ[e.size],q=qr(e.code);return `<div class="fr">${esc(e.sender)}</div><div class="no">ที่ผนึก\nตราไปรษณียากร</div><div class="to">${esc(e.recipient)}</div>${q?`<div class="qr" style="left:4%;top:42%;width:${20/w*100}%">${q}</div>`:''}<div class="bc" style="left:4%;bottom:6%;width:${68/w*100}%">${bar(e.code)||`<span style="line-height:1.5">${esc(e.code)}</span>`}</div>`};
+const from=(s,a)=>`${s.name} (${s.level} รุ่น ${s.gen})\n${a}`;
+const page=(title,css,body)=>{const w=window.open('','_blank');if(!w)return toast('เบราว์เซอร์บล็อกหน้าต่างใหม่ อนุญาตป๊อปอัปแล้วลองอีกครั้ง');w.document.write(`<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>${esc(title)}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap"><style>*{box-sizing:border-box}body{margin:0;font-family:Sarabun,"TH Sarabun New",Tahoma,sans-serif;color:#000;background:#fff}button{font:18px Tahoma;padding:10px 20px;margin:12px}@media print{button{display:none}}${css}</style></head><body><button onclick="print()">พิมพ์</button>${body}</body></html>`);w.document.close()};
+const TBL='table{width:calc(100% - 2px);margin:0 1px;border-collapse:collapse}td,th{border:1px solid #000;padding:5px 8px;text-align:left}tr{break-inside:avoid}main{max-width:170mm;margin:auto}@page{size:A4;margin:20mm}';
+const pEnv=e=>{const[w,h]=SZ[e.size];page('ซอง '+e.code,`@page{size:${w}mm ${h}mm;margin:0}.e{position:relative;width:${w}mm;height:${h}mm;overflow:hidden}.e div{position:absolute;white-space:pre-line;line-height:1.5}.fr{left:4%;top:7%;width:56%;font-size:12pt}.to{left:42%;top:46%;right:3%;font-size:16pt}.no{right:4%;top:7%;border:1px solid #000;padding:3mm;font-size:10pt;text-align:center}.e .bc,.e .qr{line-height:0}svg{width:100%;height:auto;display:block}`,`<div class="e">${face(e)}</div>`)};
+const pSlip=e=>{const s=e.info,note=i=>i.autofill==='gpa'&&s.gpa!=null?`ภาคเรียน ${esc(s.gpa_term)} เกรดเฉลี่ย ${(+s.gpa).toFixed(2)}`:i.autofill==='money'?`รับ ${f(s.received)} บาท จ่าย ${f(s.spent)} บาท คงเหลือ ${f(s.received-s.spent)} บาท`:'–';
+ page('ใบนำส่ง '+e.code,TBL+'body{font-size:13pt;line-height:1.55}h1{font-size:19pt;text-align:center;margin:0 0 12px}.h{display:flex;justify-content:space-between;gap:10mm}.b{width:68mm;flex:none}svg{width:100%;height:auto;display:block}p{margin:0 0 12px}.a{white-space:pre-line}.c{text-align:center;white-space:nowrap}.g{display:flex;justify-content:space-between;margin-top:44px;text-align:center;break-inside:avoid;line-height:2}',`<main><h1>ใบนำส่งเอกสารนักเรียนทุน</h1><div class="h"><p>วันที่ ${d(e.created_at)}<br>ภาคเรียน ${esc(e.term)}</p><div class="b">${bar(e.code)||esc(e.code)}</div></div><p class="a">${esc(e.recipient)}</p><p>ผู้ส่ง ${esc(s.name)} ชั้น ${esc(s.level)} นักเรียนทุนรุ่น ${esc(s.gen)} รหัส ${esc(s.code)}${s.school?`<br>สถานศึกษา ${esc(s.school)}`:''}<br>ที่อยู่ ${esc(s.address.replace(/\n/g,' ')||'–')}<br>ผู้ปกครอง ${esc(s.guardian||'–')} โทรศัพท์ ${esc(s.phone||'–')}</p><p>ขอนำส่งเอกสารตามรายการต่อไปนี้</p><table><tr><th class="c">ลำดับ</th><th>เอกสาร</th><th>รายละเอียด</th><th class="c">จำนวน</th></tr>${e.items.map((i,k)=>`<tr><td class="c">${k+1}</td><td>${esc(i.name)}</td><td>${note(i)}</td><td class="c">${+i.qty} ฉบับ</td></tr>`).join('')}<tr><th colspan="3">รวม ${e.items.length} รายการ</th><th class="c">${e.items.reduce((a,i)=>a+ +i.qty,0)} ฉบับ</th></tr></table><div class="g"><div>ลงชื่อ ................................ ผู้ส่ง<br>(${esc(s.name)})<br>วันที่ ........................</div><div>ลงชื่อ ................................ ผู้รับ<br>(................................)<br>วันที่ ........................</div></div></main>`)};
+const pRep=()=>{const s=X.s,T=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${h.length}">ไม่มีรายการ</td></tr>`}</table>`;page('รายงาน '+s.name,TBL+'body{font-size:12pt;line-height:1.5}h1{font-size:17pt;text-align:center}h2{font-size:13pt;margin:16px 0 6px}.g{display:flex;justify-content:space-around;margin-top:50px;text-align:center;break-inside:avoid}',`<main><h1>รายงานนักเรียนทุน ภาคเรียน ${esc(X.set.term)}</h1><p>ชื่อ ${esc(s.name)} รุ่น ${esc(s.gen)} ชั้น ${esc(s.level)} สถานะ ${esc(s.status)}<br>สถานศึกษา ${esc(s.school||'–')} ผู้ปกครอง ${esc(s.guardian||'–')}</p><h2>ผลการเรียน</h2>${T(['ภาคเรียน','เกรดเฉลี่ย'],X.gr.filter(g=>g.status==='accepted').reverse().map(g=>[esc(g.term),(+g.gpa).toFixed(2)]))}<h2>รายรับและค่าใช้จ่ายที่ตรวจรับแล้ว</h2>${T(['วันที่','รายการ','หมวด','รับ (บาท)','จ่าย (บาท)'],X.mo.filter(m=>m.status==='accepted').reverse().map(m=>[d(m.date),esc(m.description),esc(m.category),m.is_income?f(m.amount):'',m.is_income?'':f(m.amount)]))}<p>รับรวม ${f(s.received)} บาท จ่ายรวม ${f(s.spent)} บาท คงเหลือ ${f(bal(s))} บาท</p><h2>กิจกรรมและผลงาน</h2>${T(['วันที่','ประเภท','รายละเอียด'],X.lo.filter(l=>!l.private).reverse().map(l=>[d(l.date),esc(l.kind),esc(l.detail)]))}<div class="g"><p>ลงชื่อ ................................<br>นักเรียนทุน</p><p>ลงชื่อ ................................<br>ครูผู้ดูแล</p></div></main>`)};
+
+const V={
+login(){return setup?`<section class="login"><h2>ตั้งค่าระบบครั้งแรก</h2><p>สร้างบัญชีหน่วยงานบัญชีแรก หน้านี้ใช้ได้ครั้งเดียว</p><form id="fz">${inp('zc','รหัสตั้งค่า','text','','required autocomplete="off"')}${inp('zn','ชื่อเจ้าหน้าที่หรือหน่วยงาน','text','','required')}${usr('zu')}${pwd('zp','รหัสผ่าน',1)}<button class="p">สร้างบัญชีหน่วยงาน</button></form><p class="s">จดชื่อผู้ใช้และรหัสผ่านก่อนกดสร้าง</p></section>`:`<section class="login"><h2>เข้าสู่ระบบ</h2><form id="fx">${inp('un','ชื่อผู้ใช้','text','','required autocomplete="username" autocapitalize="none"')}<label for="pw">รหัสผ่าน<input id="pw" type="password" required autocomplete="current-password"></label><button class="p">เข้าสู่ระบบ</button></form><p class="s">ลืมรหัสผ่านให้ติดต่อหน่วยงานเพื่อตั้งรหัสใหม่ ปิดแท็บนี้แล้วระบบจะออกให้อัตโนมัติ</p></section>`},
+home(){const A=me.role==='agency',q=X.queue.length,n=nt().length,done=X.sums.filter(s=>n&&+s.docs_ok>=n).length,left=X.set.due?Math.round((new Date(X.set.due+'T00:00')-new Date(today()+'T00:00'))/864e5):null;
+ return `<section><div class="row sp"><div><h2>นักเรียนทุน ${X.sums.length} คน เอกสารครบ ${done} คน</h2><p class="s">ภาคเรียน ${esc(X.set.term)} ${left===null?'ยังไม่ได้กำหนดวันส่งเอกสาร':(left>=0?`เหลือ ${left} วันถึงกำหนดส่ง`:`เลยกำหนดส่งมา ${-left} วัน`)+` (${d(X.set.due)})`}</p></div>${q?`<button class="p" data-a="tab" data-v="check">ตรวจ ${q} รายการที่รออยู่</button>`:''}</div>
+ <label for="q">ค้นหาชื่อ รหัส ชั้น รุ่น โรงเรียน หรือครู<input id="q" type="search" value="${esc(U.q)}"></label><div id="list">${list()}</div></section>${!A?'':`<section><h2>เพิ่มนักเรียน</h2><form id="fs" class="g">${inp('sn','ชื่อ-สกุล','text','','required maxlength="200"')}${inp('sg','รุ่น','number','','min="1" max="999" required')}${sel('sl','ชั้น',LV,LV[0])}${inp('so','สถานศึกษา')}${inp('sp','ผู้ปกครอง')}${inp('st','โทรศัพท์','tel')}${sel('sc','ครูผู้ดูแล',teach(),'')}${usr('su')}${pwd('sw','รหัสผ่าน',1)}<button class="p">เพิ่มนักเรียนและบัญชี</button></form><p class="s">จดรหัสผ่านแล้วแจ้งนักเรียนก่อนบันทึก</p></section>`}`},
+check(){const q=X.queue;return `<section><h2>${q.length?`รอตรวจ ${q.length} รายการ`:'ตรวจครบทุกรายการแล้ว'}</h2>${tb(['นักเรียน','ประเภท','รายละเอียด','ผลการตรวจ'],q.map(x=>[esc(x.n),x.t,esc(x.x)+(x.m?'<br>'+rc(x.p):''),`<span class="row"><button class="p" data-a="rv" data-v="accepted" data-k="${x.k}" data-i="${x.i}">รับ</button><button class="q" data-a="rv" data-v="returned" data-k="${x.k}" data-i="${x.i}">ส่งกลับ</button></span>`]),'รายการที่นักเรียนส่งมาจะขึ้นที่นี่')}${me.role==='agency'?'<p class="s">ผลการเรียนและค่าใช้จ่ายของนักเรียนที่ยังไม่มีครูผู้ดูแลจะขึ้นที่นี่ด้วย</p>':''}</section>`},
+one(){const s=X.s,A=me.role==='agency',T=me.role==='teacher';return `<section><button class="t" data-a="tab" data-v="home">กลับไปรายชื่อ</button><div class="row sp"><div><h2>${esc(s.name)}</h2><p class="s">รหัส ${esc(s.code)} รุ่น ${esc(s.gen)} ชั้น ${esc(s.level)} ${esc(s.school)}<br>ผู้ปกครอง ${esc(s.guardian||'ยังไม่ระบุ')} โทรศัพท์ ${esc(s.phone||'ยังไม่ระบุ')}<br>สถานะ ${esc(s.status)} ครูผู้ดูแล ${esc(s.teacher_name||'ยังไม่กำหนด')}</p></div><button class="p" data-a="rep">พิมพ์รายงาน</button></div>${figs(s)}</section>
+ <section><h2>รายรับและค่าใช้จ่าย</h2>${money()}${!A?'':`<h3>บันทึกเงินทุนที่จ่ายให้นักเรียน</h3><form id="fi" class="g">${inp('iw','วันที่จ่าย','date',today(),'required')}${inp('ix','งวด','text','งวดภาคเรียน '+X.set.term,'required maxlength="300"')}${inp('ia','จำนวนเงิน (บาท)','number','','min="0.01" step="0.01" required')}<button>บันทึกเงินทุน</button></form>`}</section>
+ <div class="two"><section><h2>ใช้เงินไปกับอะไร</h2>${cats()}</section><section><h2>ผลการเรียน</h2>${grades()}</section></div>
+ <section><h2>เอกสารภาคเรียน ${esc(X.set.term)}</h2>${tb(['เอกสาร','สถานะ'],nt().map(t=>[esc(t.name),X.doc[t.id]?tag(X.doc[t.id]):'<span class="s">ยังไม่ส่ง</span>']),'ยังไม่ได้กำหนดรายการเอกสาร')}</section>
+ <section><h2>${T?'เยี่ยมบ้าน กิจกรรม และผลงาน':'กิจกรรมและผลงาน'}</h2>${logs()}${!T?'':`<form id="fl" class="g">${inp('ld','วันที่','date',today(),'required')}${sel('lk','ประเภท',['เยี่ยมบ้าน','ให้คำปรึกษา','จิตอาสา','ผลงาน'],'เยี่ยมบ้าน')}${inp('lx','รายละเอียด','text','','required maxlength="1000"')}<button>เพิ่มบันทึก</button></form><p class="s">บันทึกเยี่ยมบ้านและการให้คำปรึกษาเห็นเฉพาะครูผู้ดูแล</p>`}</section>${!A?'':`<section><h2>แก้ไขข้อมูลนักเรียน</h2><form id="fu" class="g">${inp('en','ชื่อ-สกุล','text',s.name,'required maxlength="200"')}${sel('el','ชั้น',LV.includes(s.level)?LV:[s.level,...LV],s.level)}${sel('es','สถานะ',ST,s.status)}${sel('et','ครูผู้ดูแล',teach(s.teacher_id),s.teacher_id||'')}${inp('eo','สถานศึกษา','text',s.school)}${inp('eg','ผู้ปกครอง','text',s.guardian)}${inp('ep','โทรศัพท์','tel',s.phone)}<button>บันทึกการแก้ไข</button></form></section>`}`},
+mail(){const A=me.role==='agency',l=X.env,n=l.filter(e=>e.status==='sent').length;return `${!A?'':`<section><h2>รับซองจากนักเรียน</h2><form id="fc" class="g">${inp('cd','สแกนหรือพิมพ์รหัสบนซอง','text','','required autocomplete="off" autocapitalize="characters"')}<button class="p">รับซอง</button></form><p class="s">ใช้เครื่องสแกนแบบ USB ได้ คลิกที่ช่องนี้แล้วสแกน ถ้ารหัสขึ้นเป็นตัวอักษรไทย ให้เปลี่ยนแป้นพิมพ์เป็นภาษาอังกฤษก่อน</p></section>`}
+ <section><h2>${n?`ซองที่กำลังเดินทาง ${n} ซอง`:'ไม่มีซองที่กำลังเดินทาง'}</h2>${tb(['รหัสซอง','นักเรียน','เอกสารในซอง','เลขพัสดุ','สถานะ'],l.map(e=>[`${esc(e.code)}<br><button class="t" data-a="sl" data-i="${e.id}">ใบนำส่ง</button>`,esc(e.info.name),e.items.map(i=>esc(i.name)).join('<br>'),esc(e.tracking||'–'),est(e)]),'เมื่อนักเรียนสร้างซอง รายการจะขึ้นที่นี่')}</section>`},
+users(){const e=X.users.find(a=>a.id===U.edit);return `<section><h2>${e?'แก้ไขบัญชีของ '+esc(e.name):'เพิ่มบัญชีครูหรือหน่วยงาน'}</h2><form id="fa" class="g">${e?'':inp('an','ชื่อผู้ใช้งาน','text','','required maxlength="200"')+sel('ar','ประเภท',[['teacher',ROLE.teacher],['agency',ROLE.agency]],'teacher')}${usr('au',e?.username)}${pwd('aw',e?'รหัสผ่านใหม่ (เว้นว่างถ้าไม่เปลี่ยน)':'รหัสผ่าน',!e)}<button class="p">${e?'บันทึก':'เพิ่มบัญชี'}</button>${e?'<button type="button" data-a="edx">ยกเลิก</button>':''}</form><p class="s">จดรหัสผ่านแล้วแจ้งผู้ใช้ก่อนบันทึก หลังบันทึกจะดูรหัสเดิมไม่ได้ ต้องตั้งใหม่เท่านั้น บัญชีนักเรียนเพิ่มได้จากหน้า "นักเรียน"</p></section>
+ <section><h2>บัญชีผู้ใช้ ${X.users.length} บัญชี</h2>${tb(['ชื่อ','ประเภท','ชื่อผู้ใช้','สถานะ','จัดการ'],X.users.map(a=>[esc(a.name),ROLE[a.role],esc(a.username),a.active?'<span class="tag">ใช้งานได้</span>':'<span class="tag w">ระงับ</span>',`<span class="row"><button class="q" data-a="ed" data-i="${a.id}">ตั้งชื่อผู้ใช้และรหัสผ่าน</button>${a.id===me.id?'':`<button class="t" data-a="sus" data-i="${a.id}">${a.active?'ระงับ':'เปิดใช้'}</button>`}</span>`]),'')}</section>`},
+conf(){const N={students:'ข้อมูลนักเรียน',profiles:'บัญชีผู้ใช้',grades:'ผลการเรียน',money:'รายการเงิน',documents:'เอกสาร',envelopes:'ซอง'},C={INSERT:'เพิ่ม',UPDATE:'แก้ไข',DELETE:'ลบ'};return `<section><h2>ภาคเรียนและกำหนดส่ง</h2><form id="ft" class="g">${inp('tt','ภาคเรียนปัจจุบัน','text',X.set.term,'required pattern="[1-3]/25[0-9]{2}" title="เช่น 2/2569"')}${inp('td','กำหนดส่งเอกสาร','date',X.set.due||'')}<button class="p">บันทึก</button></form><p class="s">เมื่อเปลี่ยนภาคเรียน รายการเอกสารของนักเรียนทุกคนจะเริ่มนับใหม่ ข้อมูลภาคเรียนเดิมยังอยู่</p></section>
+ <div class="two"><section><h2>เอกสารที่ต้องส่ง</h2>${tb(['เอกสาร','จัดการ'],X.types.map(t=>[esc(t.name)+(t.active?'':' <span class="tag w">เลิกใช้</span>'),`<button class="t" data-a="ty" data-i="${t.id}">${t.active?'เลิกใช้':'ใช้อีกครั้ง'}</button>`]),'ยังไม่มีรายการเอกสาร')}<form id="fd" class="g">${inp('dn','ชื่อเอกสาร','text','','required maxlength="200"')}${sel('da','ดึงข้อมูลใส่ใบนำส่ง',[['','ไม่ดึง'],['gpa','เกรดเฉลี่ยล่าสุด'],['money','ยอดรับ จ่าย คงเหลือ']],'')}<button>เพิ่มเอกสาร</button></form></section>
+ <section><h2>ที่อยู่หน่วยงานที่นักเรียนเลือกส่งได้</h2>${tb(['ผู้รับ','จัดการ'],X.rec.map(b=>[br(b.text),`<button class="t" data-a="del" data-k="recipients" data-i="${b.id}">ลบ</button>`]),'ยังไม่มีที่อยู่ นักเรียนจะสร้างซองไม่ได้จนกว่าจะเพิ่ม')}<form id="fb"><label for="bt">เพิ่มผู้รับ (ชื่อบรรทัดแรก ที่อยู่บรรทัดต่อไป)<textarea id="bt" rows="4" maxlength="500" required>${esc(D.bt)}</textarea></label><button style="margin-top:10px">เพิ่มผู้รับ</button></form></section></div>
+ <section><h2>ประวัติการเปลี่ยนแปลงล่าสุด</h2>${tb(['เวลา','ผู้ทำรายการ','รายการ'],X.audit.map(a=>[d(a.at,1),esc(X.users.find(u=>u.id===a.actor)?.name||'ระบบจัดการบัญชี'),`${C[a.action]||''}${N[a.tbl]||esc(a.tbl)}`]),'ยังไม่มีประวัติ')}</section>`},
+pass(){return `<section class="login"><h2>เปลี่ยนรหัสผ่านของฉัน</h2><form id="fp">${['p1','p2'].map((i,k)=>`<label for="${i}">${k?'พิมพ์รหัสผ่านใหม่อีกครั้ง':'รหัสผ่านใหม่ (อย่างน้อย 8 ตัว)'}<input id="${i}" type="password" minlength="8" maxlength="72" required autocomplete="new-password"></label>`).join('')}<button class="p">เปลี่ยนรหัสผ่าน</button></form></section>`},
+mine(){const s=X.s;return `<section><div class="row sp"><div><h2>${esc(s.name)}</h2><p class="s">รหัส ${esc(s.code)} รุ่น ${esc(s.gen)} ชั้น ${esc(s.level)} ${esc(s.school)}</p></div><button class="p" data-a="tab" data-v="send">ส่งเอกสาร</button></div>${figs(s)}</section>
+ <section><h2>บันทึกค่าใช้จ่าย</h2><form id="fm" class="g">${inp('md','วันที่จ่าย','date',today(),'required')}${inp('mx','รายการ','text','','required maxlength="300"')}${sel('mc','หมวด',CATS,CATS[1])}${inp('ma','จำนวนเงิน (บาท)','number','','min="0.01" step="0.01" required')}<label for="mf">ใบเสร็จ (รูปหรือ PDF)<input id="mf" type="file" accept="image/*,application/pdf"></label><button class="p">ส่งให้ครูตรวจ</button></form>${money()}</section>
+ <div class="two"><section><h2>ผลการเรียน</h2>${grades()}<form id="fg" class="g">${sel('gt','ภาคเรียน',terms(),X.set.term)}${inp('gg','เกรดเฉลี่ย','number','','min="0" max="4" step="0.01" required')}<button>ส่งผลการเรียน</button></form></section>
+ <section><h2>กิจกรรมและผลงาน</h2>${logs()}<form id="fl" class="g">${inp('ld','วันที่','date',today(),'required')}${sel('lk','ประเภท',['จิตอาสา','ผลงาน','กิจกรรม'],'จิตอาสา')}${inp('lx','รายละเอียด','text','','required maxlength="1000"')}<button>เพิ่มบันทึก</button></form></section></div>`},
+send(){const s=X.s,z=SZ[U.size],b=X.rec.find(x=>x.id===U.rec)||X.rec[0],T=X.set.term,ty=nt();U.rec=b?.id;
+ const free=ty.filter(t=>!['pending','accepted'].includes(X.doc[t.id])&&!X.env.some(e=>e.status==='draft'&&e.term===T&&e.items.some(i=>i.id===t.id))).map(t=>t.id);U.docs=U.docs.filter(i=>free.includes(i));const addr=D.addr??s.address;
+ return `<section><h2>เอกสารภาคเรียน ${esc(T)}</h2><p class="s">${X.set.due?'กำหนดส่ง '+d(X.set.due):'ยังไม่ได้กำหนดวันส่ง'} เลือกเอกสารที่จะใส่ในซอง</p>${ty.map(t=>{const i=t.id,on=U.docs.includes(i);return `<div class="row sp" style="border-bottom:1px solid var(--line)"><label class="c" for="k-${i}" style="flex:1 1 230px"><input type="checkbox" id="k-${i}" data-k="${i}" ${free.includes(i)?'':'disabled'} ${on?'checked':''}>${esc(t.name)}</label>${on?`<label for="n-${i}" class="c">จำนวน<input id="n-${i}" type="number" min="1" max="99" value="${esc(D['n-'+i]??1)}" style="width:76px">ฉบับ</label>`:''}${X.doc[i]?tag(X.doc[i]):free.includes(i)?'<span class="s">ยังไม่ส่ง</span>':'<span class="s">อยู่ในซองที่เตรียมส่ง</span>'}</div>`}).join('')}</section>
+ <div class="two"><section><h2>สร้างซอง</h2><label for="rec">ส่งไปที่หน่วยงาน<select id="rec">${opt(X.rec.map(x=>[x.id,x.text.split('\n')[0]]),U.rec)}</select></label><label for="size">ขนาดซอง<select id="size">${opt(Object.keys(SZ).map(k=>[k,SZ[k][2]]),U.size)}</select></label>
+ <label for="addr">ที่อยู่ของฉัน (ผู้ส่ง)<textarea id="addr" rows="3" maxlength="500">${esc(addr)}</textarea></label><button class="p" data-a="mk" id="mk" ${b&&U.docs.length&&addr.trim()?'':'disabled'}>สร้างซองและใบนำส่ง</button><p class="s">${b?'ต้องเลือกเอกสารและใส่ที่อยู่ก่อน เมื่อสร้างแล้วพิมพ์ได้จาก "ซองของฉัน" ด้านล่าง':'หน่วยงานยังไม่ได้เพิ่มที่อยู่ผู้รับ'}</p></section>
+ <section><h2>ตัวอย่างซอง</h2>${b?`<div class="env" style="aspect-ratio:${z[0]}/${z[1]}">${face({sender:from(s,addr),recipient:b.text,size:U.size,code:`MTS${T.slice(4)}${T[0]}-${s.code}-${String(s.env_seq+1).padStart(2,'0')}`})}</div>`:''}<p class="s">บาร์โค้ดและ QR เป็นรหัสเดียวกัน ให้หน่วยงานสแกนรับซอง ไม่ใช่เลขพัสดุไปรษณีย์</p></section></div>
+ <section><h2>ซองของฉัน</h2>${tb(['รหัสซอง','ผู้รับ','เอกสาร','สถานะ','จัดการ'],X.env.map(e=>[esc(e.code),esc(e.recipient.split('\n')[0]),e.items.map(i=>esc(i.name)).join('<br>'),est(e)+(e.tracking?`<br><span class="s">${esc(e.tracking)}</span>`:''),`<span class="row"><button class="q" data-a="pr" data-i="${e.id}">พิมพ์ซอง</button><button class="q" data-a="sl" data-i="${e.id}">พิมพ์ใบนำส่ง</button>${e.status==='draft'?`<input id="tr-${e.id}" aria-label="เลขพัสดุ ถ้ามี" placeholder="เลขพัสดุ (ถ้ามี)" maxlength="40" value="${esc(D['tr-'+e.id])}" style="width:170px"><button data-a="go" data-i="${e.id}">ส่งแล้ว</button><button class="t" data-a="del" data-k="envelopes" data-i="${e.id}">ลบ</button>`:''}</span>`]),'ยังไม่ได้สร้างซอง')}<p class="s">ตั้งขนาดกระดาษให้ตรงกับซอง และพิมพ์ที่ขนาดจริง 100%</p></section>`}
+};
+const draw=()=>{
+ $('who').innerHTML=me?`<span>${esc(me.name)}<br><span class="s">${ROLE[me.role]}</span></span><button data-a="out">ออกจากระบบ</button>`:'';
+ $('nav').innerHTML=me?TABS[me.role].map(([v,n])=>`<button data-a="tab" data-v="${v}" ${v===(U.tab==='one'?'home':U.tab)?'aria-current="page"':''}>${n}${v==='check'?` (${X.queue.length})`:''}</button>`).join(''):'';
+ $('m').innerHTML=V[me?U.tab:'login']()};
+
+const enter=async()=>{const{data}=await sb.auth.getSession();if(!data.session){me=null;U.tab='login';return draw()}
+ const p=ok(await sb.from('profiles').select('*').eq('id',data.session.user.id).maybeSingle());
+ if(!p?.active){await sb.auth.signOut({scope:'local'});me=null;U.tab='login';draw();return toast('บัญชีนี้ใช้งานไม่ได้ ติดต่อหน่วยงาน')}
+ me=p;D={};await go(p.role==='student'?'mine':'home')};
+const leave=()=>{turn++;me=null;X={};D={};undo=null;U={tab:'login',open:null,q:'',size:'DL',rec:'',docs:[],edit:null};draw()};
+// ย่อรูปก่อนส่ง รูปจากมือถือมักใหญ่เกิน 5 MB
+const shrink=async x=>{if(x.type==='application/pdf')return[x,'pdf'];try{const b=await createImageBitmap(x),k=Math.min(1,1800/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return[await new Promise(r=>c.toBlob(r,'image/jpeg',.85)),'jpg']}catch{throw Error('เปิดรูปนี้ไม่ได้ ลองใช้ไฟล์ JPG, PNG หรือ PDF')}};
+const review=(k,i,v)=>async()=>ok(await sb.rpc('review_item',{p_kind:k,p_id:i,p_status:v}));
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const x=b.dataset,E=()=>X.env.find(e=>e.id===x.i);({
+ async out(){await sb.auth.signOut({scope:'local'}).catch(()=>{});leave()},
+ tab(){U.edit=null;D={};go(x.v);scrollTo(0,0)},open(){U.open=x.i;D={};go('one');scrollTo(0,0)},
+ undo(){const u=undo;if(u)act('ย้อนกลับแล้ว',u)},
+ gen(){const c='abcdefghjkmnpqrstuvwxyz23456789',r=[];while(r.length<10){const n=crypto.getRandomValues(new Uint8Array(1))[0];if(n<248)r.push(c[n%31])}$(x.i).value=r.join('')},
+ rv(){act(x.v==='accepted'?'ตรวจรับแล้ว':'ส่งกลับให้นักเรียนแก้ไขแล้ว',review(x.k,x.i,x.v),review(x.k,x.i,'pending'))},
+ del(){if(!x.sure){x.sure=1;b.textContent='กดอีกครั้งเพื่อลบ';setTimeout(()=>{if(b.isConnected){delete x.sure;b.textContent='ลบ'}},5000);return}act('ลบแล้ว',async()=>need(await sb.from(x.k).delete().eq('id',x.i).select('id')))},
+ ed(){U.edit=x.i;D={};draw();$('au').focus();scrollTo(0,0)},edx(){U.edit=null;D={};draw()},
+ sus(){const a=X.users.find(a=>a.id===x.i);act(a.active?'ระงับบัญชีแล้ว':'เปิดใช้บัญชีแล้ว',()=>call({action:'update',id:a.id,active:!a.active}),()=>call({action:'update',id:a.id,active:a.active}))},
+ ty(){const t=X.types.find(t=>t.id===x.i);act(t.active?'เลิกใช้เอกสารนี้แล้ว':'เปิดใช้เอกสารแล้ว',async()=>need(await sb.from('doc_types').update({active:!t.active}).eq('id',t.id).select('id')))},
+ rc(){const w=window.open('','_blank');sb.storage.from('receipts').createSignedUrl(x.p,120).then(r=>{const u=ok(r).signedUrl;if(w){w.opener=null;w.location=u}else toast('เบราว์เซอร์บล็อกหน้าต่างใหม่ อนุญาตป๊อปอัปแล้วลองอีกครั้ง')}).catch(e=>{w?.close();toast(say(e))})},
+ mk(){const a=$('addr').value.trim(),items=U.docs.map(i=>({id:i,qty:Math.min(99,Math.max(1,Math.floor(+D['n-'+i])||1))}));act(r=>`สร้างซอง ${r.code} แล้ว พิมพ์ได้จากรายการด้านล่าง`,async()=>{if(a!==X.s.address)ok(await sb.rpc('set_address',{p:a}));return ok(await sb.rpc('create_envelope',{p_recipient:U.rec,p_size:U.size,p_items:items}))})},
+ pr(){pEnv(E())},sl(){pSlip(E())},rep(){pRep()},
+ go(){act('บันทึกการส่งแล้ว หน่วยงานจะเห็นเอกสารในรายการรอตรวจ',async()=>ok(await sb.rpc('mark_sent',{p_id:x.i,p_tracking:D['tr-'+x.i]||''})))}
+})[x.a]?.()});
+document.addEventListener('input',e=>{const t=e.target,i=t.id;if(['file','checkbox','password'].includes(t.type)||'pw' in t.dataset)return;
+ if(i==='q'){U.q=t.value;$('list').innerHTML=list();return}
+ if(i==='size'||i==='rec')return;D[i]=t.value;
+ if(i==='addr'){const x=document.querySelector('.env .fr');if(x)x.textContent=from(X.s,t.value);$('mk').disabled=!(U.rec&&U.docs.length&&t.value.trim())}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.k&&t.type==='checkbox'){U.docs=t.checked?[...U.docs,t.dataset.k]:U.docs.filter(r=>r!==t.dataset.k);draw();$(t.id)?.focus()}
+ else if(t.id==='rec'||t.id==='size'){U[t.id]=t.value;draw();$(t.id).focus()}});
+const ins=(t,o)=>async()=>ok(await sb.from(t).insert(o));
+const F={
+ async fx(v){if(busy)return;busy=true;try{ok(await sb.auth.signInWithPassword({email:v('un').toLowerCase()+DOMAIN,password:$('pw').value}));$('toast').hidden=true;await enter()}catch(e){toast(say(e))}finally{busy=false}},
+ async fz(v){if(busy)return;busy=true;try{await call({action:'setup',code:v('zc'),name:v('zn'),username:v('zu'),password:v('zp')});setup=false;D={un:v('zu').toLowerCase()};draw();toast('สร้างบัญชีหน่วยงานแล้ว เข้าสู่ระบบได้เลย')}catch(e){toast(say(e))}finally{busy=false}},
+ fs(v){act('เพิ่มนักเรียนและบัญชีแล้ว',()=>call({action:'create',role:'student',name:v('sn'),username:v('su'),password:v('sw'),student:{gen:v('sg'),level:v('sl'),school:v('so'),guardian:v('sp'),phone:v('st'),teacher_id:v('sc')}}))},
+ fa(v){const id=U.edit;act(id?'บันทึกบัญชีแล้ว':'เพิ่มบัญชีแล้ว',async()=>{await call(id?{action:'update',id,username:v('au'),password:v('aw')}:{action:'create',role:v('ar'),name:v('an'),username:v('au'),password:v('aw')});U.edit=null})},
+ fu(v){act('บันทึกข้อมูลนักเรียนแล้ว',async()=>need(await sb.from('students').update({name:v('en'),level:v('el'),status:v('es'),teacher_id:v('et')||null,school:v('eo'),guardian:v('eg'),phone:v('ep')}).eq('id',X.s.id).select('id')))},
+ fi(v){act('บันทึกเงินทุนแล้ว',ins('money',{student_id:X.s.id,date:v('iw'),is_income:true,category:'เงินทุน',description:v('ix'),amount:v('ia'),status:'accepted'}))},
+ fl(v){act('เพิ่มบันทึกแล้ว',ins('logs',{student_id:X.s.id,date:v('ld'),kind:v('lk'),detail:v('lx'),private:me.role==='teacher'&&/เยี่ยม|ปรึกษา/.test(v('lk'))}))},
+ fm(v){const x=$('mf').files[0],o={student_id:X.s.id,date:v('md'),category:v('mc'),description:v('mx'),amount:v('ma')};act('ส่งให้ครูตรวจแล้ว',async()=>{if(x){const[b,ext]=await shrink(x);o.receipt_path=`${X.s.id}/${crypto.randomUUID()}.${ext}`;ok(await sb.storage.from('receipts').upload(o.receipt_path,b,{contentType:ext==='pdf'?'application/pdf':'image/jpeg'}))}await ins('money',o)()})},
+ fg(v){act('ส่งผลการเรียนแล้ว',ins('grades',{student_id:X.s.id,term:v('gt'),gpa:v('gg')}))},
+ ft(v){act('บันทึกการตั้งค่าแล้ว',async()=>need(await sb.from('settings').update({term:v('tt'),due:v('td')||null}).eq('id',1).select('id')))},
+ fd(v){act('เพิ่มเอกสารแล้ว',ins('doc_types',{name:v('dn'),autofill:v('da')||null,sort:Math.max(0,...X.types.map(t=>t.sort))+1}))},
+ fb(v){act('เพิ่มผู้รับแล้ว',ins('recipients',{text:v('bt')}))},
+ fp(v){if($('p1').value!==$('p2').value)return toast('รหัสผ่านสองช่องไม่ตรงกัน');act('เปลี่ยนรหัสผ่านแล้ว',async()=>ok(await sb.auth.updateUser({password:$('p1').value})))},
+ async fc(v){const c=v('cd');await act(n=>`รับซองของ ${n} แล้ว`,async()=>ok(await sb.rpc('receive_envelope',{p_code:c})));const i=$('cd');if(i){i.focus();i.select()}}
+};
+document.addEventListener('submit',e=>{e.preventDefault();F[e.target.id]?.(i=>$(i).value.trim())});
+
+(async()=>{if(!sb){$('m').innerHTML='<section><h2>โหลดระบบไม่สำเร็จ</h2><p>ตรวจอินเทอร์เน็ตแล้วเปิดหน้านี้ใหม่</p></section>';return}
+ sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&me)setTimeout(leave)});
+ try{const{data}=await sb.auth.getSession();if(!data.session)setup=ok(await sb.rpc('needs_setup'));await enter()}
+ catch(e){$('m').innerHTML=`<section><h2>เชื่อมต่อระบบไม่ได้</h2><p>${esc(say(e))}</p></section>`}})();
+}
+</script></body></html>
